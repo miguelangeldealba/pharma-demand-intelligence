@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pharma-demand-intelligence"
+version = "0.1.0"
+description = "Generador de datos sinteticos para PharmaDemand Intelligence (demostracion, datos ficticios)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+generate-synthetic-data = "pharma_demand.synthetic_data.generate:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pharma_demand"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
